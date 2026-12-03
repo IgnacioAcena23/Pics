@@ -147,18 +147,7 @@ section {
     pointer-events: none;
 }
 
-.hero-content .hero-seo-title {
-    font-size: clamp(0.75rem, 1.3vw, 0.95rem);
-    line-height: 1.4;
-    font-weight: 400;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--text-secondary);
-    opacity: 0.72;
-    margin-bottom: 14px;
-}
-
-.hero-content h1:not(.hero-seo-title),
+.hero-content h1,
 .hero-content .hero-display {
     font-size: clamp(2.2rem, 8vw, 80px);
     line-height: 1.1;
@@ -882,7 +871,7 @@ section {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .hero-content h1:not(.hero-seo-title),
+    .hero-content h1,
     .hero-content .hero-display,
     .hero-content p,
     .intro-blur,
