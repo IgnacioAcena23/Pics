@@ -59,3 +59,40 @@ export async function getAboutMe() {
     const result = await client.fetch(query)
     return result || null
 }
+
+export async function getServicePage(serviceKey) {
+    const query = `*[_type == "servicePage" && serviceKey == $serviceKey][0]{
+        serviceKey,
+        title,
+        subtitle,
+        description,
+        packages[]{
+            name,
+            price,
+            billingNote,
+            featured,
+            features,
+            ctaLabel
+        },
+        projects[]{
+            title,
+            category,
+            description,
+            liveUrl,
+            image{
+                asset->{
+                    _id,
+                    url,
+                    metadata{
+                        dimensions{
+                            width,
+                            height
+                        }
+                    }
+                }
+            }
+        }
+    }`
+    const result = await client.fetch(query, { serviceKey })
+    return result || null
+}

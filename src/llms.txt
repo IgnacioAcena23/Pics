@@ -10,9 +10,9 @@
 - Contacto: ftsaevc@gmail.com
 
 ## Servicios
-- **Desarrollo web**: Diseño e implementación de sitios web modernos, responsivos y optimizados para buscadores y rendimiento.
-- **Fotografía**: Producción y edición fotográfica orientada a proyectos visuales, editoriales y portafolios digitales.
-- **Creatividad y contenido visual**: Conceptualización visual, montaje narrativo, colorimetría y post-producción audiovisual.
+- [Desarrollo web](https://villegas.cam/servicios/desarrollo-web.html): Diseño e implementación de sitios web modernos, responsivos y optimizados para buscadores y rendimiento.
+- [Fotografía](https://villegas.cam/servicios/fotografia.html): Producción y edición fotográfica orientada a proyectos visuales, editoriales y portafolios digitales.
+- [Creatividad y contenido visual](https://villegas.cam/servicios/creatividad.html): Conceptualización visual, montaje narrativo, colorimetría y post-producción audiovisual.
 
 ## Secciones principales
 - [Inicio](https://villegas.cam/#home)

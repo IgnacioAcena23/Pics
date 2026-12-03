@@ -42,4 +42,30 @@ document.addEventListener('DOMContentLoaded', () => {
             lastScrollY = currentScrollY <= 0 ? 0 : currentScrollY;
         }, { passive: true });
     }
+
+    let transitionOverlay = document.querySelector('.page-transition-overlay');
+    if (!transitionOverlay) {
+        transitionOverlay = document.createElement('div');
+        transitionOverlay.className = 'page-transition-overlay';
+        transitionOverlay.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(transitionOverlay);
+    }
+
+    window.addEventListener('pageshow', () => {
+        transitionOverlay.classList.remove('is-active');
+    });
+
+    document.querySelectorAll('a.service-link, a.service-back-link').forEach((link) => {
+        link.addEventListener('click', (e) => {
+            const href = link.getAttribute('href');
+            if (!href || href.startsWith('#') || link.target === '_blank') return;
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+            e.preventDefault();
+            transitionOverlay.classList.add('is-active');
+            setTimeout(() => {
+                window.location.href = href;
+            }, 260);
+        });
+    });
 });
