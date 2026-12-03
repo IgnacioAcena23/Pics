@@ -78,6 +78,12 @@ document.addEventListener('DOMContentLoaded', async () => {
         const robotsEl = document.querySelector('meta[name="robots"]');
         if (robotsEl) robotsEl.setAttribute('content', 'index, follow');
 
+        const ogTitleEl = document.querySelector('meta[property="og:title"]');
+        if (ogTitleEl) ogTitleEl.setAttribute('content', `${projectName} | Armando Villegas`);
+
+        const ogDescEl = document.querySelector('meta[property="og:description"]');
+        if (ogDescEl) ogDescEl.setAttribute('content', projectDesc);
+
         const ldScript = document.createElement('script');
         ldScript.type = 'application/ld+json';
         ldScript.textContent = JSON.stringify({
