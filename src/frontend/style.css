@@ -837,11 +837,16 @@ section {
 }
 
 .services-title {
-    font-size: clamp(1.5rem, 3vw, 2.1rem);
-    font-weight: 600;
-    margin-bottom: 28px;
-    color: var(--text-primary);
-    letter-spacing: -0.5px;
+    font-size: clamp(2.5rem, 6vw, 4.6rem);
+    font-weight: 800;
+    margin-bottom: 36px;
+    padding: 10px 15px 10px 0;
+    background: linear-gradient(135deg, #ffffff 0%, #a0a0a0 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -1px;
+    line-height: 1.1;
 }
 
 .services-grid {
