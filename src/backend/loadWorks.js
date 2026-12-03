@@ -1,6 +1,6 @@
 import { getEvents, urlFor } from './sanityClient.js';
 
-document.addEventListener('DOMContentLoaded', async () => {
+async function loadWorksList() {
     const carouselContainer = document.querySelector('.works-carousel');
 
     if (!carouselContainer) return;
@@ -23,7 +23,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             const workCard = document.createElement('a');
             workCard.href = `proyecto.html?slug=${slugFinal}`;
             workCard.className = 'work-card dynamic-card';
-            workCard.style.animationDelay = `${2.4 + (index * 0.2)}s`;
+            workCard.style.animationDelay = `${0.1 + (index * 0.12)}s`;
 
             workCard.innerHTML = `
                 <img src="${imageUrl}" alt="${nombre} - ${subtitulo}" width="800" height="600" loading="lazy" decoding="async" />
@@ -47,5 +47,20 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     } catch (error) {
         console.error("Error cargando los proyectos desde Sanity: ", error);
+    }
+}
+
+document.addEventListener('DOMContentLoaded', loadWorksList);
+
+window.addEventListener('pageshow', (event) => {
+    const carouselContainer = document.querySelector('.works-carousel');
+    if (!carouselContainer) return;
+
+    if (event.persisted && carouselContainer.querySelector('.initial-loading')) {
+        loadWorksList();
+    } else if (event.persisted) {
+        carouselContainer.querySelectorAll('.work-card').forEach((card) => {
+            card.style.opacity = '1';
+        });
     }
 });

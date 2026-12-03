@@ -22,10 +22,19 @@ gsap.ticker.add((time) => {
 });
 gsap.ticker.lagSmoothing(0);
 
-if (history.scrollRestoration) {
-    history.scrollRestoration = 'manual';
+if (!window.location.hash) {
+    if (history.scrollRestoration) {
+        history.scrollRestoration = 'manual';
+    }
+    window.scrollTo(0, 0);
+} else {
+    const hashTarget = document.querySelector(window.location.hash);
+    if (hashTarget) {
+        setTimeout(() => {
+            lenis.scrollTo(hashTarget, { immediate: true });
+        }, 50);
+    }
 }
-window.scrollTo(0, 0);
 
 const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
 const logoLink = document.querySelector('a.logo[href^="#"]');
