@@ -16,7 +16,7 @@ async function loadWorksList() {
         carouselContainer.innerHTML = '';
 
         works.forEach((work, index) => {
-            const imageUrl = work.image ? urlFor(work.image).width(800).quality(80).url() : '';
+            const imageUrl = work.image ? urlFor(work.image).width(800).url() : '';
             const nombre = work.name || 'Proyecto sin nombre';
             const subtitulo = work.subtitle || 'Fotografía';
             const slugFinal = (typeof work.slug === 'string') ? work.slug : (work.slug?.current || "");
