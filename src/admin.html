@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Admin Cotizaciones | Villegas</title>
+    <link rel="icon" href="/media/1Recurso.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/frontend/admin.css">
+</head>
+
+<body>
+    <main class="admin-shell">
+        <section id="admin-login-view" class="admin-card admin-login-card">
+            <img src="/media/1Recurso 2.png" alt="Villegas" class="admin-logo" width="110" height="30">
+            <h1>Panel Administrativo</h1>
+            <p class="admin-muted">Inicia sesión con tu cuenta de administrador en Supabase.</p>
+
+            <form id="admin-login-form" class="admin-form">
+                <label class="admin-field">
+                    <span>Correo</span>
+                    <input type="email" id="admin-email" required placeholder="tu@correo.com">
+                </label>
+                <label class="admin-field">
+                    <span>Contraseña</span>
+                    <input type="password" id="admin-password" required placeholder="••••••••">
+                </label>
+                <p id="admin-login-error" class="admin-error" hidden></p>
+                <button type="submit" id="admin-login-btn" class="admin-btn admin-btn-primary">Entrar</button>
+            </form>
+        </section>
+
+        <section id="admin-dashboard-view" class="admin-dashboard" hidden>
+            <header class="admin-topbar">
+                <div class="admin-topbar-left">
+                    <img src="/media/1Recurso 2.png" alt="Villegas" class="admin-logo" width="100" height="27">
+                    <div>
+                        <h1>Cotizaciones</h1>
+                        <p id="admin-user-label" class="admin-muted"></p>
+                    </div>
+                </div>
+                <div class="admin-topbar-actions">
+                    <a href="/" class="admin-btn admin-btn-ghost">Ver web</a>
+                    <button type="button" id="admin-refresh-btn" class="admin-btn admin-btn-ghost">Actualizar</button>
+                    <button type="button" id="admin-logout-btn" class="admin-btn admin-btn-danger">Salir</button>
+                </div>
+            </header>
+
+            <section class="admin-stats" id="admin-stats">
+                <div class="stat-box"><span class="stat-label">Total</span><strong id="stat-total">0</strong></div>
+                <div class="stat-box"><span class="stat-label">Nuevas</span><strong id="stat-nueva">0</strong></div>
+                <div class="stat-box"><span class="stat-label">En revisión</span><strong id="stat-revision">0</strong></div>
+                <div class="stat-box"><span class="stat-label">Respondidas</span><strong id="stat-respondida">0</strong></div>
+            </section>
+
+            <section class="admin-toolbar">
+                <div class="admin-filters" id="admin-filters">
+                    <button type="button" class="filter-pill is-active" data-status="">Todas</button>
+                    <button type="button" class="filter-pill" data-status="nueva">Nuevas</button>
+                    <button type="button" class="filter-pill" data-status="en_revision">En revisión</button>
+                    <button type="button" class="filter-pill" data-status="respondida">Respondidas</button>
+                    <button type="button" class="filter-pill" data-status="cerrada">Cerradas</button>
+                </div>
+                <input type="search" id="admin-search" class="admin-search" placeholder="Buscar por cliente, correo o servicio...">
+            </section>
+
+            <p id="admin-dash-error" class="admin-error" hidden></p>
+            <div id="admin-quotes-list" class="quotes-list"></div>
+        </section>
+    </main>
+
+    <script type="module" src="/backend/admin.js"></script>
+</body>
+
+</html>

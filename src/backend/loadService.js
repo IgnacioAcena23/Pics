@@ -7,6 +7,164 @@ function createEl(tag, className, text) {
     return el;
 }
 
+function ensureQuoteModal() {
+    let modal = document.getElementById('quote-modal');
+    if (modal) return modal;
+
+    modal = document.createElement('div');
+    modal.id = 'quote-modal';
+    modal.className = 'quote-modal';
+    modal.setAttribute('aria-hidden', 'true');
+    modal.innerHTML = `
+        <div class="quote-modal-backdrop" data-close-modal></div>
+        <div class="quote-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="quote-modal-title">
+            <button type="button" class="quote-modal-close" aria-label="Cerrar" data-close-modal>&times;</button>
+
+            <div id="quote-form-view">
+                <p class="quote-modal-eyebrow" id="quote-service-label">Servicio</p>
+                <h2 id="quote-modal-title">Solicitar cotización</h2>
+                <p class="quote-modal-package" id="quote-package-summary"></p>
+
+                <form id="quote-form" class="quote-form">
+                    <input type="hidden" name="serviceKey" id="q-service-key">
+                    <input type="hidden" name="serviceName" id="q-service-name">
+                    <input type="hidden" name="packageName" id="q-package-name">
+                    <input type="hidden" name="packagePrice" id="q-package-price">
+
+                    <label class="quote-field">
+                        <span>Nombre completo *</span>
+                        <input type="text" name="clientName" required placeholder="Tu nombre">
+                    </label>
+
+                    <label class="quote-field">
+                        <span>Correo electrónico *</span>
+                        <input type="email" name="clientEmail" required placeholder="tu@correo.com">
+                    </label>
+
+                    <label class="quote-field">
+                        <span>WhatsApp / Teléfono (opcional)</span>
+                        <input type="tel" name="clientPhone" placeholder="+58 ...">
+                    </label>
+
+                    <label class="quote-field">
+                        <span>Detalles del proyecto *</span>
+                        <textarea name="projectDetails" rows="4" required placeholder="Cuéntame qué necesitas, fecha estimada o referencias..."></textarea>
+                    </label>
+
+                    <p id="quote-error-msg" class="quote-error-msg" hidden></p>
+
+                    <button type="submit" id="quote-submit-btn" class="quote-submit-btn">
+                        Enviar cotización
+                    </button>
+                </form>
+            </div>
+
+            <div id="quote-success-view" class="quote-success-view" hidden>
+                <div class="quote-success-icon" aria-hidden="true">&#10003;</div>
+                <h2>¡Cotización enviada con éxito!</h2>
+                <p id="quote-success-text">
+                    Registramos tu solicitud y te enviamos una confirmación a tu correo. Te responderé muy pronto.
+                </p>
+                <button type="button" class="quote-submit-btn" data-close-modal>Cerrar</button>
+            </div>
+        </div>
+    `;
+
+    document.body.appendChild(modal);
+
+    const closeModal = () => {
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+    };
+
+    modal.querySelectorAll('[data-close-modal]').forEach((el) => {
+        el.addEventListener('click', closeModal);
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+            closeModal();
+        }
+    });
+
+    const form = modal.querySelector('#quote-form');
+    const errorEl = modal.querySelector('#quote-error-msg');
+    const submitBtn = modal.querySelector('#quote-submit-btn');
+    const formView = modal.querySelector('#quote-form-view');
+    const successView = modal.querySelector('#quote-success-view');
+    const successText = modal.querySelector('#quote-success-text');
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        errorEl.hidden = true;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Enviando...';
+
+        const payload = {
+            serviceKey: form.serviceKey.value,
+            serviceName: form.serviceName.value,
+            packageName: form.packageName.value,
+            packagePrice: form.packagePrice.value,
+            clientName: form.clientName.value.trim(),
+            clientEmail: form.clientEmail.value.trim(),
+            clientPhone: form.clientPhone.value.trim(),
+            projectDetails: form.projectDetails.value.trim(),
+        };
+
+        try {
+            const res = await fetch('/api/quote', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload),
+            });
+            const result = await res.json();
+
+            if (!res.ok) {
+                throw new Error(result.error || 'No se pudo enviar la cotización.');
+            }
+
+            successText.textContent = result.emailSent
+                ? `Registramos tu solicitud y enviamos una confirmación a ${payload.clientEmail}. Te responderé muy pronto.`
+                : 'Registramos tu solicitud correctamente. Te responderé muy pronto.';
+
+            formView.hidden = true;
+            successView.hidden = false;
+            form.reset();
+        } catch (err) {
+            errorEl.textContent = err.message || 'Ocurrió un error al enviar. Intenta nuevamente.';
+            errorEl.hidden = false;
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Enviar cotización';
+        }
+    });
+
+    return modal;
+}
+
+function openQuoteModal({ serviceKey, serviceName, packageName, packagePrice }) {
+    const modal = ensureQuoteModal();
+    modal.querySelector('#quote-form-view').hidden = false;
+    modal.querySelector('#quote-success-view').hidden = true;
+    modal.querySelector('#quote-error-msg').hidden = true;
+
+    modal.querySelector('#q-service-key').value = serviceKey || '';
+    modal.querySelector('#q-service-name').value = serviceName || '';
+    modal.querySelector('#q-package-name').value = packageName || '';
+    modal.querySelector('#q-package-price').value = packagePrice || '';
+
+    modal.querySelector('#quote-service-label').textContent = serviceName || 'Servicio';
+    const summaryEl = modal.querySelector('#quote-package-summary');
+    summaryEl.textContent = packageName
+        ? `Paquete seleccionado: ${packageName}${packagePrice ? ` (${packagePrice})` : ''}`
+        : 'Cotización personalizada';
+
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+}
+
 document.addEventListener('DOMContentLoaded', async () => {
     const serviceKey = document.body.dataset.service;
     if (!serviceKey) return;
@@ -17,19 +175,36 @@ document.addEventListener('DOMContentLoaded', async () => {
     const packagesContainer = document.getElementById('service-packages');
     const projectsContainer = document.getElementById('service-projects');
 
+    const fallbackServiceName = titleEl ? titleEl.textContent : serviceKey;
+
+    const appendCustomQuoteFallback = (container, serviceName, msg) => {
+        container.innerHTML = '';
+        const wrap = createEl('div', 'service-empty-wrap');
+        wrap.appendChild(createEl('p', 'service-empty-note', msg));
+        const btn = createEl('button', 'pricing-cta quote-trigger-inline', 'Solicitar cotización personalizada');
+        btn.type = 'button';
+        btn.addEventListener('click', () => {
+            openQuoteModal({ serviceKey, serviceName, packageName: '', packagePrice: '' });
+        });
+        wrap.appendChild(btn);
+        container.appendChild(wrap);
+    };
+
     try {
         const data = await getServicePage(serviceKey);
+        const serviceName = data?.title || fallbackServiceName;
 
         if (!data) {
             if (packagesContainer) {
-                packagesContainer.innerHTML = '';
-                packagesContainer.appendChild(
-                    createEl('p', 'service-empty-note', 'Los paquetes y tarifas de este servicio estarán disponibles próximamente. Puedes escribir directamente para solicitar una cotización personalizada.')
+                appendCustomQuoteFallback(
+                    packagesContainer,
+                    serviceName,
+                    'Los paquetes de este servicio se están actualizando. Puedes solicitar una cotización personalizada ahora mismo.'
                 );
             }
             if (projectsContainer) {
                 projectsContainer.innerHTML = '';
-                packagesContainer && projectsContainer.appendChild(
+                projectsContainer.appendChild(
                     createEl('p', 'service-empty-note', 'Próximamente se publicarán trabajos seleccionados de esta categoría.')
                 );
             }
@@ -62,17 +237,25 @@ document.addEventListener('DOMContentLoaded', async () => {
                         card.appendChild(ul);
                     }
 
-                    const cta = createEl('a', 'pricing-cta', pkg.ctaLabel || 'Solicitar información');
-                    const subject = encodeURIComponent(`Cotización ${data.title || serviceKey} - ${pkg.name || ''}`);
-                    const body = encodeURIComponent(`Hola Armando, me interesa conocer más sobre el plan "${pkg.name || ''}" de ${data.title || serviceKey}.`);
-                    cta.href = `mailto:ftsaevc@gmail.com?subject=${subject}&body=${body}`;
+                    const cta = createEl('button', 'pricing-cta', pkg.ctaLabel || 'Realizar Cotización');
+                    cta.type = 'button';
+                    cta.addEventListener('click', () => {
+                        openQuoteModal({
+                            serviceKey,
+                            serviceName,
+                            packageName: pkg.name || '',
+                            packagePrice: pkg.price || '',
+                        });
+                    });
                     card.appendChild(cta);
 
                     packagesContainer.appendChild(card);
                 });
             } else {
-                packagesContainer.appendChild(
-                    createEl('p', 'service-empty-note', 'Solicita una cotización personalizada según el alcance de tu proyecto.')
+                appendCustomQuoteFallback(
+                    packagesContainer,
+                    serviceName,
+                    'Solicita una cotización personalizada según el alcance de tu proyecto.'
                 );
             }
         }
