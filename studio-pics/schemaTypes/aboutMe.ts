@@ -9,7 +9,7 @@ export const aboutMeType = defineType({
       name: 'roleTitle',
       title: 'Título del Cargo',
       type: 'string',
-      description: 'El título que aparece bajo el nombre (ej. Director Cinematográfico).',
+      description: 'El título que aparece bajo el nombre (ej. Creativo).',
     }),
     defineField({
       name: 'profileImage',
