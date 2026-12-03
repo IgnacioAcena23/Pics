@@ -3,7 +3,7 @@ import { getHomeCarousel, urlFor } from './sanityClient.js';
 const sanityPromise = getHomeCarousel();
 document.addEventListener('DOMContentLoaded', async () => {
     const sequenceContainer = document.querySelector('.hero-image-sequence-bg');
-    const heroTitleContainer = document.querySelector('.hero-content h1');
+    const heroTitleContainer = document.querySelector('.hero-content .hero-display') || document.querySelector('.hero-content h1');
 
     if (!sequenceContainer) return;
 
@@ -43,9 +43,12 @@ document.addEventListener('DOMContentLoaded', async () => {
             })();
 
             const img = document.createElement('img');
-            img.alt = `Hero Image ${index + 1}`;
+            img.alt = `Muestra visual de Armando Villegas ${index + 1}`;
             img.className = 'seq-img';
+            img.width = 400;
+            img.height = 400;
             img.loading = 'eager';
+            img.decoding = 'async';
 
             img.onload = () => {
                 img.classList.add('seq-img-loaded');

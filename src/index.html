@@ -4,40 +4,83 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Armando Villegas | Creativo, Desarrollo Web y Fotografía</title>
     <meta name="description"
-        content="Armando Villegas - Creativo con más de 3 años de experiencia en cinematografía, montaje narrativo y colorimetría avanzada.">
+        content="Portafolio de Armando Villegas: creativo, desarrollador web y fotógrafo. Descubre sus proyectos digitales, desarrollos web y trabajos fotográficos.">
     <meta name="keywords"
-        content="Armando Villegas, Creativo, Cinematografía, Montaje Narrativo, Colorimetría, Portfolio, Producción Audiovisual">
+        content="Armando Villegas, Creativo, Desarrollo Web, Fotografía, Portafolio, Producción Audiovisual, Montaje Narrativo, Colorimetría">
     <meta name="author" content="Armando Villegas">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://villegas.cam/">
     <link rel="icon" href="../media/1Recurso.png" type="image/png">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://pics-66pg.onrender.com/">
-    <meta property="og:title" content="Armando Villegas | Creativo">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:url" content="https://villegas.cam/">
+    <meta property="og:title" content="Armando Villegas | Creativo, Desarrollo Web y Fotografía">
     <meta property="og:description"
-        content="Explora el portfolio visual de Armando Villegas, Creativo especializado en post-producción avanzada.">
-    <meta property="og:image" content="https://pics-66pg.onrender.com/media/_DSC0346.jpg">
+        content="Portafolio de Armando Villegas: creativo, desarrollador web y fotógrafo. Descubre sus proyectos digitales y fotográficos.">
+    <meta property="og:image" content="https://villegas.cam/media/_DSC0346.jpg">
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://pics-66pg.onrender.com/">
-    <meta property="twitter:title" content="Armando Villegas | Creativo">
-    <meta property="twitter:description"
-        content="Explora el portfolio visual de Armando Villegas, Creativo especializado en post-producción avanzada.">
-    <meta property="twitter:image" content="https://pics-66pg.onrender.com/media/_DSC0346.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://villegas.cam/">
+    <meta name="twitter:title" content="Armando Villegas | Creativo, Desarrollo Web y Fotografía">
+    <meta name="twitter:description"
+        content="Portafolio de Armando Villegas: creativo, desarrollador web y fotógrafo. Descubre sus proyectos digitales y fotográficos.">
+    <meta name="twitter:image" content="https://villegas.cam/media/_DSC0346.jpg">
 
-    <title>Armando Villegas | Creativo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="../frontend/social.css">
     <link rel="stylesheet" href="../frontend/style.css">
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://villegas.cam/#person",
+          "name": "Armando Villegas",
+          "url": "https://villegas.cam/",
+          "image": "https://villegas.cam/media/_DSC0346.jpg",
+          "jobTitle": ["Creativo", "Desarrollador web", "Fotógrafo"],
+          "email": "mailto:ftsaevc@gmail.com",
+          "sameAs": [
+            "https://www.instagram.com/villegapics/",
+            "https://www.tiktok.com/@villegapics",
+            "https://www.youtube.com/@Villegas.c"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://villegas.cam/#website",
+          "url": "https://villegas.cam/",
+          "name": "Armando Villegas",
+          "inLanguage": "es",
+          "publisher": { "@id": "https://villegas.cam/#person" }
+        },
+        {
+          "@type": "ProfilePage",
+          "@id": "https://villegas.cam/#profilepage",
+          "url": "https://villegas.cam/",
+          "name": "Armando Villegas | Creativo, Desarrollo Web y Fotografía",
+          "mainEntity": { "@id": "https://villegas.cam/#person" },
+          "inLanguage": "es"
+        }
+      ]
+    }
+    </script>
 </head>
 
 <body>
     <header>
         <nav>
             <a href="#home" class="logo">
-                <img src="../media/1Recurso 2.png" alt="Villegas Logo">
+                <img src="../media/1Recurso 2.png" alt="Villegas Logo" width="120" height="32">
             </a>
             <button class="hamburger-btn" aria-label="Menu" aria-expanded="false">
                 <span></span>
@@ -45,10 +88,11 @@
                 <span></span>
             </button>
             <ul class="nav-links">
-                <li><a href="#home" class="active">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#works">Works</a></li>
-                <li><a href="#contact">Contact</a></li>
+                <li><a href="#home" class="active">Inicio</a></li>
+                <li><a href="#about">Sobre mí</a></li>
+                <li><a href="#services">Servicios</a></li>
+                <li><a href="#works">Portafolio</a></li>
+                <li><a href="#contact">Contacto</a></li>
             </ul>
         </nav>
     </header>
@@ -69,8 +113,9 @@
             </div>
 
             <div class="hero-content">
-                <h1>Welcome to <br><span class="highlight">My Vision</span></h1>
-                <p id="scramble-text">WE WERE CREATED TO CREATE.</p>
+                <h1 class="hero-seo-title">Armando Villegas — Creativo, desarrollador web y fotógrafo</h1>
+                <p class="hero-display" lang="en">Welcome to <br><span class="highlight">My Vision</span></p>
+                <p id="scramble-text" lang="en">WE WERE CREATED TO CREATE.</p>
             </div>
         </section>
 
@@ -79,19 +124,38 @@
                 <div class="hero-content">
                     <h2 class="about-title"
                         style="font-size: clamp(2.8rem, 7.5vw, 5.8rem); margin-bottom: 10px; padding: 10px 15px 10px 15px; background: linear-gradient(135deg, #ffffff 0%, #a0a0a0 100%); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
-                        About me</h2>
+                        Sobre mí</h2>
                 </div>
             </div>
             <div class="about-split-container">
                 <div class="about-image-col">
-                    <img id="dynamic-about-image" src="" alt="Armando Villegas">
+                    <img id="dynamic-about-image" src="" alt="Retrato de Armando Villegas" width="500" height="625" loading="lazy" decoding="async">
                 </div>
                 <div class="about-text-col">
-                    <h2 class="about-name">Armando Villegas.</h2>
-                    <h3 class="about-role">Creativo.</h3>
+                    <p class="about-name">Armando Villegas.</p>
+                    <h3 class="about-role">Creativo, desarrollador web y fotógrafo.</h3>
                     <p class="about-desc">
+                        Perfil multidisciplinario enfocado en creatividad digital, desarrollo web y fotografía.
                     </p>
                 </div>
+            </div>
+        </section>
+
+        <section id="services" class="services-section">
+            <h2 class="services-title">Servicios creativos y digitales</h2>
+            <div class="services-grid">
+                <article class="service-card">
+                    <h3>Desarrollo web</h3>
+                    <p>Diseño e implementación de sitios web modernos, responsivos y optimizados para buscadores y rendimiento.</p>
+                </article>
+                <article class="service-card">
+                    <h3>Fotografía</h3>
+                    <p>Producción y edición fotográfica orientada a proyectos visuales, editoriales y portafolios digitales.</p>
+                </article>
+                <article class="service-card">
+                    <h3>Creatividad y contenido visual</h3>
+                    <p>Conceptualización visual, montaje narrativo, colorimetría y post-producción audiovisual.</p>
+                </article>
             </div>
         </section>
 
@@ -99,7 +163,7 @@
             <div class="works-header">
                 <h2 class="works-title"
                     style="font-size: clamp(2.3rem, 5.5vw, 4.2rem); margin-bottom: 0px; padding: 10px 15px 10px 0; background: linear-gradient(135deg, #ffffff 0%, #a0a0a0 100%); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; transform-origin: left center;">
-                    Works</h2>
+                    Portafolio de proyectos</h2>
                 <div class="scroll-indicator">
                     <span class="scroll-prev-btn" style="cursor: pointer;">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"
@@ -127,7 +191,7 @@
         </section>
 
         <section id="brands" class="brands-marquee">
-            <h3
+            <h3 lang="en"
                 style="text-align: center; margin-bottom: 50px; color: var(--text-secondary); font-size: 16px; text-transform: uppercase; letter-spacing: 3px; opacity: 0.7;">
                 Brands enveloped by my vision.</h3>
             <div class="marquee-container">
@@ -140,10 +204,10 @@
     <footer id="contact" class="site-footer">
         <div class="footer-content">
             <div class="footer-logo">
-                <img src="../media/1Recurso 2.png" alt="Villegas Logo" style="height: 24px; object-fit: contain;">
+                <img src="../media/1Recurso 2.png" alt="Villegas Logo" width="90" height="24" loading="lazy" style="height: 24px; object-fit: contain;">
                 <div class="location-badge">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
+                        stroke-linejoin="round" aria-hidden="true">
                         <circle cx="12" cy="12" r="10"></circle>
                         <line x1="2" y1="12" x2="22" y2="12"></line>
                         <path
@@ -153,9 +217,9 @@
                     <span>Venezuela</span>
                 </div>
             </div>
-            <p id="copy-content">&copy; 2023 Villegas. Todos los derechos reservados.</p>
+            <p id="copy-content">&copy; 2026 Villegas. Todos los derechos reservados.</p>
             <div class="footer-right-column">
-                <h4 class="footer-title">Contact Us</h4>
+                <h2 class="footer-title">Contacto</h2>
                 <div class="footer-email-section">
                     <a href="mailto:ftsaevc@gmail.com?subject=Propuesta%20de%20Trabajo%20-%20Villegas%20Vision&body=Hola%2C%20he%20visto%20tu%20trabajo%20y%20me%20gustar%C3%ADa%20hablar%20sobre%20un%20proyecto."
                         class="email-link">

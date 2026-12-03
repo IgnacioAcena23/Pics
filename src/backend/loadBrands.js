@@ -19,7 +19,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         logos.forEach((imgData, index) => {
             if (imgData.asset) {
                 const imageUrl = urlFor(imgData.asset).width(400).url();
-                groupHTML += `<img src="${imageUrl}" alt="Marca ${index + 1}">`;
+                groupHTML += `<img src="${imageUrl}" alt="Marca colaboradora ${index + 1}" width="200" height="80" loading="lazy" decoding="async">`;
             }
         });
         groupHTML += '</div>';

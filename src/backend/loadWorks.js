@@ -26,7 +26,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             workCard.style.animationDelay = `${2.4 + (index * 0.2)}s`;
 
             workCard.innerHTML = `
-                <img src="${imageUrl}" alt="${nombre}" />
+                <img src="${imageUrl}" alt="${nombre} - ${subtitulo}" width="800" height="600" loading="lazy" decoding="async" />
                 <div class="work-info">
                     <h3>${nombre}</h3>
                     <p>${subtitulo}</p>

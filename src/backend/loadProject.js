@@ -59,9 +59,10 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
 
         const projectName = project.name || "Proyecto";
-        const projectDesc = (project.description || "Portfolio de Armando Villegas.").substring(0, 160);
+        const projectDesc = (project.description || "Portafolio de Armando Villegas: creativo, desarrollador web y fotógrafo.").substring(0, 160);
+        const canonicalUrl = `https://villegas.cam/proyecto.html?slug=${encodeURIComponent(slug)}`;
 
-        document.title = `${projectName} - Villegas`;
+        document.title = `${projectName} | Armando Villegas`;
 
         let metaDesc = document.querySelector('meta[name="description"]');
         if (!metaDesc) {
@@ -70,6 +71,35 @@ document.addEventListener('DOMContentLoaded', async () => {
             document.head.appendChild(metaDesc);
         }
         metaDesc.setAttribute('content', projectDesc);
+
+        const canonicalEl = document.querySelector('link[rel="canonical"]');
+        if (canonicalEl) canonicalEl.setAttribute('href', canonicalUrl);
+
+        const robotsEl = document.querySelector('meta[name="robots"]');
+        if (robotsEl) robotsEl.setAttribute('content', 'index, follow');
+
+        const ldScript = document.createElement('script');
+        ldScript.type = 'application/ld+json';
+        ldScript.textContent = JSON.stringify({
+            "@context": "https://schema.org",
+            "@graph": [
+                {
+                    "@type": "CreativeWork",
+                    "name": projectName,
+                    "description": projectDesc,
+                    "url": canonicalUrl,
+                    "creator": { "@id": "https://villegas.cam/#person", "@type": "Person", "name": "Armando Villegas" }
+                },
+                {
+                    "@type": "BreadcrumbList",
+                    "itemListElement": [
+                        { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://villegas.cam/" },
+                        { "@type": "ListItem", "position": 2, "name": projectName, "item": canonicalUrl }
+                    ]
+                }
+            ]
+        });
+        document.head.appendChild(ldScript);
 
         document.getElementById('project-title').innerHTML = projectName;
         document.getElementById('project-description').innerHTML = project.description || "Sin descripción.";
@@ -90,9 +120,12 @@ document.addEventListener('DOMContentLoaded', async () => {
 
                 const isLarge = (index === 0 && orientationClass !== "vertical") ? "large" : "";
 
+                const widthAttr = dimensions?.width ? `width="${dimensions.width}"` : '';
+                const heightAttr = dimensions?.height ? `height="${dimensions.height}"` : '';
+
                 const mediaHTML = `
                     <div class="media-item ${isLarge} ${orientationClass}" data-full="${imageUrl}">
-                        <img src="${imageUrl}" alt="Foto ${index + 1} - ${project.name}" loading="lazy" />
+                        <img src="${imageUrl}" alt="Foto ${index + 1} - ${projectName}" ${widthAttr} ${heightAttr} loading="lazy" decoding="async" />
                         <div class="zoom-overlay">
                             <span>EXPLORE</span>
                         </div>

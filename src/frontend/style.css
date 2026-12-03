@@ -147,7 +147,19 @@ section {
     pointer-events: none;
 }
 
-.hero-content h1 {
+.hero-content .hero-seo-title {
+    font-size: clamp(0.75rem, 1.3vw, 0.95rem);
+    line-height: 1.4;
+    font-weight: 400;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    opacity: 0.72;
+    margin-bottom: 14px;
+}
+
+.hero-content h1:not(.hero-seo-title),
+.hero-content .hero-display {
     font-size: clamp(2.2rem, 8vw, 80px);
     line-height: 1.1;
     font-weight: 800;
@@ -819,5 +831,65 @@ section {
     .marquee-group {
         gap: 60px;
         padding-right: 60px;
+    }
+
+    .services-section {
+        padding: 60px 20px;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.services-section {
+    min-height: auto;
+    padding: 70px 40px;
+}
+
+.services-title {
+    font-size: clamp(1.5rem, 3vw, 2.1rem);
+    font-weight: 600;
+    margin-bottom: 28px;
+    color: var(--text-primary);
+    letter-spacing: -0.5px;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.service-card {
+    padding: 22px 24px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.service-card h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+}
+
+.service-card p {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    line-height: 1.55;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-content h1:not(.hero-seo-title),
+    .hero-content .hero-display,
+    .hero-content p,
+    .intro-blur,
+    .marquee-track {
+        animation: none !important;
+        opacity: 1 !important;
+        filter: none !important;
+        transform: none !important;
     }
 }

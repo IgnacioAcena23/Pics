@@ -66,7 +66,7 @@ navLinks.forEach(link => {
     }
 });
 
-gsap.to(".hero-content h1", {
+gsap.to(".hero-content .hero-display, .hero-content h1", {
     scale: 0.5,
     opacity: 0,
     y: -100,
