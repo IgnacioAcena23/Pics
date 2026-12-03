@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         if (aboutData) {
             if (aboutData.profileImage && aboutImageEl) {
-                const imageUrl = urlFor(aboutData.profileImage).width(1000).auto('format').url();
+                const imageUrl = urlFor(aboutData.profileImage).width(1000).quality(80).auto('format').url();
                 aboutImageEl.src = imageUrl;
             } else if (!aboutData.profileImage) {
                 console.log("No hay foto configurada en el About Me de Sanity.");

@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         const wrappers = sequenceContainer.querySelectorAll('.seq-img-wrapper');
 
         images.forEach((imgData, index) => {
-            const imageUrl = imgData.asset ? urlFor(imgData.asset).width(400).height(400).fit('crop').url() : '';
+            const imageUrl = imgData.asset ? urlFor(imgData.asset).width(400).height(400).fit('crop').quality(80).url() : '';
 
             if (!imageUrl) return;
 
@@ -49,6 +49,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             img.height = 400;
             img.loading = 'eager';
             img.decoding = 'async';
+            img.fetchPriority = index === 0 ? 'high' : 'auto';
 
             img.onload = () => {
                 img.classList.add('seq-img-loaded');
