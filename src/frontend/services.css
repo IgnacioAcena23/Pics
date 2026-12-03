@@ -1,3 +1,18 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-color, #0b0e14);
+    color: var(--text-primary, #ffffff);
+    line-height: 1.6;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+}
+
 .page-transition-overlay {
     position: fixed;
     inset: 0;
@@ -312,7 +327,22 @@
 
 @media (prefers-reduced-motion: reduce) {
     .service-page-main,
-    .page-transition-overlay {
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-color, #0b0e14);
+    color: var(--text-primary, #ffffff);
+    line-height: 1.6;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+}
+
+.page-transition-overlay {
         animation: none !important;
         transition: none !important;
     }
