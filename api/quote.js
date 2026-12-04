@@ -1,4 +1,4 @@
-import { escapeHtml, getSupabaseEnv, readJsonBody, sendJson } from './_utils.js';
+import { buildSupabaseServiceHeaders, escapeHtml, getSupabaseEnv, readJsonBody, sendJson } from './_utils.js';
 
 async function sendResendEmail({ apiKey, from, to, subject, html, replyTo }) {
     const payload = { from, to: Array.isArray(to) ? to : [to], subject, html };
@@ -56,12 +56,7 @@ export default async function handler(req, res) {
 
     const dbRes = await fetch(`${supabaseUrl}/rest/v1/quotes`, {
         method: 'POST',
-        headers: {
-            apikey: supabaseServiceKey,
-            Authorization: `Bearer ${supabaseServiceKey}`,
-            'Content-Type': 'application/json',
-            Prefer: 'return=representation',
-        },
+        headers: buildSupabaseServiceHeaders(supabaseServiceKey, { Prefer: 'return=representation' }),
         body: JSON.stringify({
             service_key: serviceKey,
             service_name: serviceName,

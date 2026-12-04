@@ -1,4 +1,4 @@
-import { getSupabaseEnv, readJsonBody, sendJson } from './_utils.js';
+import { buildSupabaseServiceHeaders, getSupabaseEnv, readJsonBody, sendJson } from './_utils.js';
 
 const ALLOWED_STATUSES = new Set(['nueva', 'en_revision', 'respondida', 'cerrada']);
 
@@ -38,11 +38,7 @@ export default async function handler(req, res) {
         return sendJson(res, auth.status, { error: auth.error });
     }
 
-    const headers = {
-        apikey: supabaseServiceKey,
-        Authorization: `Bearer ${supabaseServiceKey}`,
-        'Content-Type': 'application/json',
-    };
+    const headers = buildSupabaseServiceHeaders(supabaseServiceKey);
 
     if (req.method === 'GET') {
         const url = new URL(req.url, 'http://localhost');

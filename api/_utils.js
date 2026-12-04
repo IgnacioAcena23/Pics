@@ -27,8 +27,21 @@ export async function readJsonBody(req) {
 }
 
 export function getSupabaseEnv() {
-    const supabaseUrl = (process.env.SUPABASE_URL || '').replace(/\/+$/, '');
-    const supabaseAnonKey = process.env.SUPABASE_ANON_KEY || '';
-    const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
+    const rawUrl = (process.env.SUPABASE_URL || '').trim().replace(/\/+$/, '');
+    const supabaseUrl = rawUrl.replace(/\/rest\/v1$/i, '');
+    const supabaseAnonKey = (process.env.SUPABASE_ANON_KEY || '').trim();
+    const supabaseServiceKey = (process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
     return { supabaseUrl, supabaseAnonKey, supabaseServiceKey };
+}
+
+export function buildSupabaseServiceHeaders(serviceKey, extra = {}) {
+    const headers = {
+        apikey: serviceKey,
+        'Content-Type': 'application/json',
+        ...extra,
+    };
+    if (!serviceKey.startsWith('sb_secret_')) {
+        headers.Authorization = `Bearer ${serviceKey}`;
+    }
+    return headers;
 }
